@@ -17,7 +17,7 @@ This endpoint provides information about habitat classifications and codes for t
 | format         | string  | No       | Output format. Options: `json` (default), `csv` |
 
 **Example:**
-GET https://yourdomain/api/habitatClassesTaxa?taxonGroup=Reptielen&format=json
+GET /api/habitatClassesTaxa?taxonGroup=Reptielen&format=json
 
 ## Response Structure
 
