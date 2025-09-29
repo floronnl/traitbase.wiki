@@ -1,5 +1,3 @@
-# `/api/habitatClassesTaxa` Endpoint
-
 ## Overview
 This endpoint provides information about habitat classifications and codes for taxa. It can be filtered by taxon group and supports multiple output formats (JSON, CSV).
 
