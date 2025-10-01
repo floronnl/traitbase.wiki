@@ -3,7 +3,7 @@ This API supports various filters and output formats to retrieve data on habitat
 This API was developed by FLORON Plant Conservation Netherlands with support of Wageningen University and Research (WUR), Statistics Netherlands (CBS), Dutch Bryological and Lichenological Society (BLWG) and Dutch Mycological Society (NMV). 
 
 # Available endpoints
-- 1.1 Habitat codes
+- [1.1 Habitat codes](https://github.com/floronnl/traitbase/wiki/1.1-Habitat-codes)
 - 1.2 Habitat classes and taxa
 - 2.1 Taxa groups
 - 2.2 Taxa
