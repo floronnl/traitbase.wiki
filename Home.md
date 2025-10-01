@@ -3,10 +3,10 @@ This API supports various filters and output formats to retrieve data on habitat
 This API was developed by FLORON Plant Conservation Netherlands with support of Wageningen University and Research (WUR), Statistics Netherlands (CBS), Dutch Bryological and Lichenological Society (BLWG) and Dutch Mycological Society (NMV). 
 
 # Available endpoints
-- [1.1 Habitat codes](1.1 Habitat-codes)
+- [1.1 Habitat codes](1.1-Habitat-codes)
 - [1.2 Habitat classes and taxa](1.2-Habitat-classes-taxa)
-- 2.1 Taxa groups
-- 2.2 Taxa
-- 3.0 Traits categories
-- 4.1 Traits - single taxon
-- 4.2 Traits table for plants, mosses, lichens, and stoneworts
+- [2.1 Taxa groups](2.1-taxa-groups)
+- [2.2 Taxa](2.2-taxa)
+- [3.0 Traits categories](3.0-traits-categories)
+- [4.1 Traits - single taxon](4.1-traits-single-taxon)
+- [4.2 Traits table for plants, mosses, lichens, and stoneworts](4.2-traits-table-for-plants-lichens-and-stoneworts)
