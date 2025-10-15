@@ -94,3 +94,13 @@ ggplot(data = taxa_clean, aes(x = threatStatus)) +
 ```
 <img width="1000" height="500" alt="Plot of threat status by taxa group" src="https://github.com/user-attachments/assets/3a9f176f-318c-45b9-a72f-64a85ca3fde6" />
 
+---
+
+### Practical example: Calculating Ellenberg-values for a number of taxon
+Another common use-case might to find traits for a number of taxon and to find the mean value for that particular group.
+In this example, we show how to obtain the Ellenberg-values for a small group of taxon and calculate the mean value.
+
+```r
+## Define the taxon ids
+taxon_ids <- c(26, 35, 498, 991)
+
