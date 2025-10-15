@@ -1,4 +1,4 @@
-## Examples: Accessing Traitbase API using R
+## Examples: Accessing Traitbase API using base R
 
 _Last updated on **14 Oct 2025** by **Nick van Doormaal (FLORON)**_  
 _Contact: [nick.vandoormaal@floron.nl](mailto:nick.vandoormaal@floron.nl)_
