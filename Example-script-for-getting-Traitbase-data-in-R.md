@@ -94,4 +94,5 @@ ggplot(data = taxa_clean, aes(x = threatStatus)) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
-![Example of taxa threat status by group](fig_taxa_threatstatus.png)
+<img width="5400" height="2400" alt="Plot of threat status by taxa group" src="https://github.com/user-attachments/assets/3a9f176f-318c-45b9-a72f-64a85ca3fde6" />
+
