@@ -94,4 +94,5 @@ ggplot(data = taxa_clean, aes(x = threatStatus)) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
- ![plot showing the number of threat status categories per taxa group](<img width="1920" height="1009" alt="image" src="https://github.com/user-attachments/assets/f8f4da95-8f70-43ad-b547-cf56e2c5875d" />)
+ ![plot showing the number of threat status categories per taxa group]
+<img width="1920" height="1009" alt="barplot" src="https://github.com/user-attachments/assets/7b04ed90-5bbd-493b-902f-21a9209ba9c7" />
