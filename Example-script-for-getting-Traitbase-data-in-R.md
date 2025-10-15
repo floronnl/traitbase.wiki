@@ -98,9 +98,47 @@ ggplot(data = taxa_clean, aes(x = threatStatus)) +
 
 ### Practical example: Calculating Ellenberg-values for a number of taxon
 Another common use-case might to find traits for a number of taxon and to find the mean value for that particular group.
-In this example, we show how to obtain the Ellenberg-values for a small group of taxon and calculate the mean value.
+In this example, we show how to obtain the Ellenberg-values for a small group of taxon and calculate the mean value. Please note that for this endpoint a valid API-key is necessary.
 
 ```r
-## Define the taxon ids
-taxon_ids <- c(26, 35, 498, 991)
+require(httr)
 
+## Define the API-key
+my_api_key <- "YOUR_API_KEY"
+
+## Define the taxon ids
+all_taxon_ids <- c(26, 35, 498, 991)
+
+## Define the Ellenberg-variables we're interested in
+ellenberg_variables <- c("ellenberg_zuurgraad", "ellenberg_temperatuur")
+ellenberg_variables <- paste0(ellenberg_variables, collapse = "|")
+
+# Define base URL
+api_base <- "https://www.traitbase.nl/api/traits/traitsSingleTaxon"
+
+# Define function to fetch and process trait data
+get_taxon_traits <- function(my_taxon_id) {
+  
+  # Define query
+  query <- list(taxonId = my_taxon_id)
+
+  # Define the endpoint with query parameters
+  api_base <- "https://www.traitbase.nl/api/traits/traitsSingleTaxon"
+  response <- GET(api_base, add_headers(`X-API-KEY` = my_api_key), query = query)
+  
+  # Read the CSV response directly from the API
+  df <- read.csv2(text = content(response, "text", encoding = "UTF-8"))
+  
+  # Keep only columns with 'ellenberg' + add taxon_id column
+  df$taxonId <- my_taxon_id
+  df <- df[, grepl(ellenberg_variables, names(df)) | names(df) == "taxonId", drop = FALSE]
+  
+  return(df)
+}
+
+# Loop over all IDs and combine results
+taxon_traits_list <- lapply(all_taxon_ids, get_taxon_traits)
+taxon_traits <- do.call(rbind, taxon_traits_list)
+
+# Get the mean value of the Ellenberg variables
+colMeans(taxon_traits[, grepl(ellenberg_variables, names(taxon_traits))])
