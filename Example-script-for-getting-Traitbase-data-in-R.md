@@ -11,19 +11,17 @@ Below is a simple example showing how to retrieve data from Traitbase without an
 
 ```r
 ## Define query parameters
-my_taxon_group <- "R"
-my_threat_status <- "KW"
+my_habitat_class <- "beheertype"
 
 ## Define the endpoint with query parameters
 url <- paste0(
-  "https://www.traitbase.nl/api/taxa?taxonGroup=", my_taxon_group,
-  "&threatStatus=", my_threat_status)
+  "https://www.traitbase.nl/api/habitatClassesTaxa/habitatCodes?habitatClassification=", my_habitat_class)
 
 ## Read the CSV response directly from the API
-taxa_df <- read.csv2(url)
+habitatcodes_df <- read.csv2(url)
 
-## Show the first rows
-head(taxa_df)
+## Show first rows
+head(habitatcodes_df)
 ```
 
 ---
