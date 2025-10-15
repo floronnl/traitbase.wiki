@@ -10,3 +10,6 @@ This API was developed by FLORON Plant Conservation Netherlands with support of 
 - [3.0 Traits categories](3.0-Traits-categories)
 - [4.1 Traits - single taxon](4.1-traits-single-taxon)
 - [4.2 Traits table for plants, mosses, lichens, and stoneworts](4.2-traits-table-for-plants-lichens-and-stoneworts)
+
+# Examples for using Traitbase in R
+We provide some small and example on how to obtain the data from Traitbase using R. An example script can be found [here](Example-script-for-getting-Traitbase-data-in-R).
