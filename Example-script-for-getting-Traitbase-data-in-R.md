@@ -60,9 +60,6 @@ With Traitbase, it is now easy to obtain data that can then be used to make quic
 In this example, we retreive the data with threat status per taxa group and turn that into a facet plot. We use the ggplot2-package to create the plots.
 
 ```r
-## Load ggplot2-package
-require(ggplot2)
-
 ## Define the endpoint with optional query parameters.
 ### For example, if you only want the data for only one taxa group, you could add 'taxonGroup=V' (for vascular plants).
 url <- paste0("https://www.traitbase.nl/api/taxa?")
@@ -86,6 +83,9 @@ xtabs(~ threatStatus + taxaGroup, data = taxa_clean)
 ```
 And now a facetted plot where we visualise the total number of every threat status category per taxa group.
 ```r
+## Load ggplot2-package
+require(ggplot2)
+
 ggplot(data = taxa_clean, aes(x = threatStatus)) +
   geom_bar(stat = "count") +
   facet_wrap(~taxaGroup) +
