@@ -1,13 +1,13 @@
 ## Examples: Accessing Traitbase API using base R
 
-_Last updated on **14 Oct 2025** by **Nick van Doormaal (FLORON)**_  
+_Last updated on **21 Sept 2026** by **Nick van Doormaal (FLORON)**_  
 _Contact: [nick.vandoormaal@floron.nl](mailto:nick.vandoormaal@floron.nl)_
 
 ---
 
 ### Open Access Endpoint
 
-Below is a simple example showing how to retrieve data from Traitbase without an API key.
+Below is a simple example showing how to retrieve data from Traitbase for endpoints where no API key is required.
 
 ```r
 ## Define query parameters
@@ -15,7 +15,7 @@ my_habitat_class <- "beheertype"
 
 ## Define the endpoint with query parameters
 url <- paste0(
-  "https://www.traitbase.nl/api/habitatClassesTaxa/habitatCodes?habitatClassification=", my_habitat_class)
+  "https://www.traitbase.nl/api/habitatClassesTaxa/habitatTaxa?habitatClassification=", my_habitat_class)
 
 ## Read the CSV response directly from the API
 habitatcodes_df <- read.csv2(url)
@@ -36,9 +36,10 @@ Here’s how you can call such an endpoint using the httr package
 require(httr)
 
 ## Set API-key
-my_api_key <- "YOUR_API_KEY"
+my_api_key <- "YOUR_API_KEY" ## Replace 'YOUR_API_KEY' with your actual API-Key from Verspreidingsatlas.nl
 
 ## Set query parameters
+### In this example we request all records for vascular plants (vaatplanten) categorised as a 'SNL Soort'.
 query <- list(taxonGroup = "Vaatplanten", taxonCategory = "snlsoort")
 
 ## Define the endpoint with query parameters
@@ -53,11 +54,28 @@ head(habitat_taxa)
 ```
 
 ---
+### Practical example 1: Obtaining taxa for EU-habitat classes.
 
-### Practical example: Visualising threat status per taxa group.
+The Traitbase-API makes it easy to request, identify and visualise data relevant for the EU-habitats and associated taxa. In this example, we retreive the data from the 'Associated taxa per EU habitat class'-endpoint to create a quick overview of the number of taxa and taxa groups per habitat class.
 
-With Traitbase, it is now easy to obtain data that can then be used to make quick plots and other visualisations.
-In this example, we retreive the data with threat status per taxa group and turn that into a facet plot. We use the ggplot2-package to create the plots.
+```r
+## Define the endpoint with query parameters.
+### For example, if you only want the data for only one taxa group, you could add 'taxonGroup=V' (for vascular plants).
+url <- paste0("https://www.traitbase.nl/api/euHabitatTaxa?")
+
+## Read the CSV response directly from the API
+eu_taxa_df <- read.csv2(url)
+```
+We now have all the data on EU habitat classes and the associated taxa! Next, we can count the number of taxa and taxa groups per habitat class
+```r
+## Filter for only accepted names and taxon with a valid threat status
+taxa_clean <- subset(taxa_df, isAcceptedName == -1 & nchar(threatStatus) > 0)
+```
+
+---
+### Practical example 2: Visualising threat status per taxa group.
+
+By using the Traitbase-API, it is easy to request and obtain relevant habitat or taxa data that can directly be used to make quick plots and other visualisations. In this example, we retreive We use the ggplot2-package to create these plots.
 
 ```r
 ## Define the endpoint with optional query parameters.
@@ -68,7 +86,7 @@ url <- paste0("https://www.traitbase.nl/api/taxa?")
 taxa_df <- read.csv2(url)
 ```
 
-Now we have all data we need! However, we still have to subset the obtained data so that it only includes accepted taxa and where the threat status is known.
+We now have all data we need! Next, we would filter the dataset so that it only includes accepted taxa with a known treat status.
 ```r
 ## Filter for only accepted names and taxon with a valid threat status
 taxa_clean <- subset(taxa_df, isAcceptedName == -1 & nchar(threatStatus) > 0)
@@ -89,7 +107,7 @@ require(ggplot2)
 ggplot(data = taxa_clean, aes(x = threatStatus)) +
   geom_bar(stat = "count") +
   facet_wrap(~taxaGroup) +
-  theme_bw() +
+  theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 <img width="1000" height="500" alt="Plot of threat status by taxa group" src="https://github.com/user-attachments/assets/3a9f176f-318c-45b9-a72f-64a85ca3fde6" />
@@ -97,8 +115,8 @@ ggplot(data = taxa_clean, aes(x = threatStatus)) +
 ---
 
 ### Practical example: Calculating Ellenberg-values for a number of taxon
-Another common use-case might to find traits for a number of taxon and to find the mean value for that particular group.
-In this example, we show how to obtain the Ellenberg-values for a small group of taxon and calculate the mean value. Please note that for this endpoint a valid API-key is necessary.
+Another common use-case might to find traits for a number of taxon and to find the mean value for that particular group. 
+In this example, we show how to obtain the Ellenberg-values for a small group of taxon and calculate the mean value. We create a simple function to obtain the Ellenberg-values for every species of interest. Please note that for this endpoint a valid API-key is necessary.
 
 ```r
 require(httr)
